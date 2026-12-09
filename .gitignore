@@ -1,0 +1,14 @@
+bin/
+obj/
+build/
+*.user
+*.suo
+.vs/
+
+# Unity
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/UserSettings/
+unity/Assets/Plugins/RobotTwin.Core.dll
+unity/Assets/Plugins/RobotTwin.Core.pdb

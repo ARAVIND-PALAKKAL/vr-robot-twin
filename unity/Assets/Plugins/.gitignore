@@ -1,0 +1,5 @@
+# RobotTwin.Core.dll is a build output, not a source file.
+# Produce it with `make unity-plugin` from the repository root.
+RobotTwin.Core.dll
+RobotTwin.Core.pdb
+RobotTwin.Core.xml

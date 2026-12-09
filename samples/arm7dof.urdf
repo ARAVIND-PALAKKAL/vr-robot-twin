@@ -1,0 +1,147 @@
+<?xml version="1.0"?>
+<!--
+  A 7-DOF revolute arm in a shoulder(3) - elbow(1) - wrist(3) layout, the
+  same topology as the arm I set up in Isaac Sim at JARM.AI.
+
+  The link lengths and mass-free visual primitives are nominal: this file
+  exists so the project is runnable without shipping a vendor URDF, not as a
+  model of any particular product. No <inertial> blocks are present, because
+  nothing in this project does dynamics - the twin is kinematic.
+
+  Axis convention: Z up, X forward, as URDF requires.
+-->
+<robot name="arm7dof">
+
+  <!-- ===================================================== base ======== -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.03" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.06"/></geometry>
+    </visual>
+  </link>
+
+  <!-- ==================================================== shoulder ===== -->
+  <!-- J1: rotation about the vertical column. -->
+  <joint name="shoulder_pan" type="revolute">
+    <parent link="base_link"/>
+    <child  link="shoulder_link"/>
+    <origin xyz="0 0 0.06" rpy="0 0 0"/>
+    <axis   xyz="0 0 1"/>
+    <limit lower="-2.9671" upper="2.9671" effort="150" velocity="2.0"/>
+  </joint>
+
+  <link name="shoulder_link">
+    <visual>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.07" length="0.10"/></geometry>
+    </visual>
+  </link>
+
+  <!-- J2: lift. Axis is Y, so positive values swing the arm forward. -->
+  <joint name="shoulder_lift" type="revolute">
+    <parent link="shoulder_link"/>
+    <child  link="upper_arm_link"/>
+    <origin xyz="0 0 0.10" rpy="0 0 0"/>
+    <axis   xyz="0 1 0"/>
+    <limit lower="-2.0944" upper="2.0944" effort="150" velocity="2.0"/>
+  </joint>
+
+  <link name="upper_arm_link">
+    <visual>
+      <!-- Cylinders are modelled along Z and centred, so the visual is
+           offset by half its length to span the link. -->
+      <origin xyz="0 0 0.145" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.29"/></geometry>
+    </visual>
+  </link>
+
+  <!-- J3: upper-arm roll. -->
+  <joint name="upper_arm_roll" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child  link="forearm_mount"/>
+    <origin xyz="0 0 0.29" rpy="0 0 0"/>
+    <axis   xyz="0 0 1"/>
+    <limit lower="-2.9671" upper="2.9671" effort="100" velocity="2.5"/>
+  </joint>
+
+  <link name="forearm_mount">
+    <visual>
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+      <geometry><sphere radius="0.055"/></geometry>
+    </visual>
+  </link>
+
+  <!-- ====================================================== elbow ====== -->
+  <joint name="elbow_flex" type="revolute">
+    <parent link="forearm_mount"/>
+    <child  link="forearm_link"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+    <axis   xyz="0 1 0"/>
+    <limit lower="-2.3562" upper="2.3562" effort="100" velocity="2.5"/>
+  </joint>
+
+  <link name="forearm_link">
+    <visual>
+      <origin xyz="0 0 0.125" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.25"/></geometry>
+    </visual>
+  </link>
+
+  <!-- ====================================================== wrist ====== -->
+  <joint name="wrist_roll" type="revolute">
+    <parent link="forearm_link"/>
+    <child  link="wrist_1_link"/>
+    <origin xyz="0 0 0.25" rpy="0 0 0"/>
+    <axis   xyz="0 0 1"/>
+    <limit lower="-2.9671" upper="2.9671" effort="30" velocity="3.0"/>
+  </joint>
+
+  <link name="wrist_1_link">
+    <visual>
+      <origin xyz="0 0 0.02" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.038" length="0.04"/></geometry>
+    </visual>
+  </link>
+
+  <joint name="wrist_flex" type="revolute">
+    <parent link="wrist_1_link"/>
+    <child  link="wrist_2_link"/>
+    <origin xyz="0 0 0.04" rpy="0 0 0"/>
+    <axis   xyz="0 1 0"/>
+    <limit lower="-1.8326" upper="1.8326" effort="30" velocity="3.0"/>
+  </joint>
+
+  <link name="wrist_2_link">
+    <visual>
+      <origin xyz="0 0 0.02" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.038" length="0.04"/></geometry>
+    </visual>
+  </link>
+
+  <joint name="wrist_yaw" type="revolute">
+    <parent link="wrist_2_link"/>
+    <child  link="tool_mount"/>
+    <origin xyz="0 0 0.04" rpy="0 0 0"/>
+    <axis   xyz="0 0 1"/>
+    <limit lower="-3.0543" upper="3.0543" effort="20" velocity="3.0"/>
+  </joint>
+
+  <link name="tool_mount">
+    <visual>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+      <geometry><box size="0.07 0.07 0.03"/></geometry>
+    </visual>
+  </link>
+
+  <!-- A fixed frame at the tool centre point. Fixed joints carry no value,
+       so this is a pure frame: useful as an FK target and as a parent for a
+       gripper, without adding a degree of freedom. -->
+  <joint name="tool_tip_fixed" type="fixed">
+    <parent link="tool_mount"/>
+    <child  link="tool_tip"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+
+  <link name="tool_tip"/>
+
+</robot>

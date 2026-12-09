@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Built and tested as net8.0. Unity consumes the .cs source files
+         directly from unity/Assets/Scripts rather than a compiled DLL, which
+         is the normal arrangement for first-party Unity code and avoids
+         shipping a build artifact that has to be rebuilt on every change. -->
+    <TargetFramework>net8.0</TargetFramework>
+
+    <!-- Pinned to 9 on purpose. Unity's Roslyn is on C# 9: file-scoped
+         namespaces (C# 10) and `required` members (C# 11) compile fine under
+         .NET 8 and then fail inside the editor. Pinning makes that a build
+         error here instead of a surprise there. -->
+    <LangVersion>9</LangVersion>
+
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <!-- CS1591 (missing XML comment) is suppressed for self-evident members
+         such as property getters and ToString. Everything with behaviour
+         worth explaining is documented; requiring a comment on `public double X`
+         produces noise, not clarity. All other warnings remain errors. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <AssemblyName>RobotTwin.Core</AssemblyName>
+    <RootNamespace>RobotTwin.Core</RootNamespace>
+  </PropertyGroup>
+
+</Project>

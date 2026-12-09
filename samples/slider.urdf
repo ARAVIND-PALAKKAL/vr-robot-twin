@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!--
+  A one-axis linear stage. Small enough to read at a glance, and it covers
+  the prismatic path through the kinematics, which the 7-DOF arm does not.
+-->
+<robot name="linear_stage">
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.01"/>
+      <geometry><box size="0.6 0.1 0.02"/></geometry>
+    </visual>
+  </link>
+
+  <joint name="stage_x" type="prismatic">
+    <parent link="base_link"/>
+    <child  link="carriage"/>
+    <origin xyz="-0.25 0 0.02"/>
+    <axis   xyz="1 0 0"/>
+    <limit lower="0" upper="0.5" effort="80" velocity="0.5"/>
+  </joint>
+
+  <link name="carriage">
+    <visual>
+      <origin xyz="0 0 0.02"/>
+      <geometry><box size="0.08 0.08 0.04"/></geometry>
+    </visual>
+  </link>
+</robot>

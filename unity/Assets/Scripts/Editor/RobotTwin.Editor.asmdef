@@ -1,0 +1,20 @@
+{
+  "name": "RobotTwin.Editor",
+  "rootNamespace": "RobotTwin.Editor",
+  "references": [
+    "RobotTwin.Unity"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "RobotTwin.Core.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

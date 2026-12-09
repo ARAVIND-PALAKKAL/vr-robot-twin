@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # Fails the build on any warning. The projects set
+      # TreatWarningsAsErrors, so this is belt-and-braces for the solution.
+      - name: Build
+        run: dotnet build RobotTwin.sln -c Release --nologo
+
+      - name: Unit tests
+        run: make test
+
+      # Parses both sample URDFs and dumps forward kinematics. A URDF that
+      # stops parsing, or a kinematics regression, fails here rather than
+      # showing up as a wrong-looking robot in a headset much later.
+      - name: Validate sample URDFs
+        run: make samples
+
+      # Type-checks the Unity scripts against a stub of the Unity API. This
+      # is not a Unity build; see tools/UnityShim/README.md for its limits.
+      - name: Type-check the Unity layer
+        run: make unity-typecheck
+
+      # Confirms the assembly Unity consumes actually publishes.
+      - name: Publish Unity plugin
+        run: make unity-plugin
